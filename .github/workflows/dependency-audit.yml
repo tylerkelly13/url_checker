@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1
+        with:
+          version: latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm audit --audit-level=high || true
   unused-dependencies:
@@ -21,5 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1
+        with:
+          version: latest
       - run: pnpm install --frozen-lockfile
       - run: pnpm dlx knip || true
